@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmol Patwal - Video Editor & Motion Graphics</title>
+    
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables for a Cinematic Theme --- */
+        :root {
+            --bg-color: #0A0A0A;
+            --primary-text-color: #EAEAEA;
+            --secondary-text-color: #888888;
+            --accent-color: #00A9FF;
+            --glow-color: rgba(0, 169, 255, 0.5);
+            --card-bg-color: #141414;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Global Styles & Resets --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: auto; /* Use the default system cursor */
+        }
+        
+        body.loading {
+            overflow: hidden;
+        }
+
+        /* --- Preloader --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.75s ease-in-out, visibility 0.75s;
+        }
+        #preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-text {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background-color: rgba(10, 10, 10, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: top 0.3s;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--primary-text-color);
+            transition: color 0.3s;
+        }
+
+        .logo:hover {
+            animation: logo-glitch-hover 0.35s ease-in-out forwards;
+        }
+        
+        @keyframes logo-glitch-hover {
+            0% {
+                text-shadow: 0 0 var(--accent-color);
+                transform: skewX(0);
+            }
+            25% {
+                text-shadow: 1px 1px #ff00c1, -1px -1px var(--accent-color);
+                transform: skewX(-2deg);
+            }
+            50% {
+                text-shadow: -1px 1px var(--accent-color), 1px -1px #ff00c1;
+                transform: skewX(2deg);
+            }
+            75% {
+                text-shadow: 2px -1px #ff00c1, -2px 1px var(--accent-color);
+                transform: skewX(-1deg);
+            }
+            100% {
+                text-shadow: 0 0 4px var(--glow-color), 0 0 8px var(--accent-color);
+                transform: skewX(0);
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 2.5rem;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-text-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: var(--accent-color);
+            text-shadow: 0 0 5px var(--glow-color);
+        }
+
+        /* --- General Section Styling --- */
+        section {
+            padding: 8rem 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 4rem;
+            font-weight: 700;
+            color: var(--primary-text-color);
+            letter-spacing: -1px;
+        }
+        
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: opacity 1s cubic-bezier(0.645, 0.045, 0.355, 1), transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-image-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--border-color);
+            box-shadow: 0 0 25px rgba(0,0,0,0.5), 0 0 20px var(--glow-color);
+            margin-bottom: 2rem;
+        }
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-content {
+            z-index: 2;
+        }
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--primary-text-color);
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            font-family: 'Roboto Mono', monospace;
+            color: var(--secondary-text-color);
+            margin-bottom: 2.5rem;
+            display: inline-block;
+        }
+        .hero-subtitle::after { /* Blinking cursor for typewriter */
+            content: '_';
+            animation: blink 0.7s infinite;
+            color: var(--accent-color);
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* --- About Section --- */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--secondary-text-color);
+        }
+        .about-content p strong {
+            color: var(--primary-text-color);
+            font-weight: 600;
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .skill-card {
+            background-color: var(--card-bg-color);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2), 0 0 20px var(--glow-color);
+        }
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        .skill-card p {
+            color: var(--secondary-text-color);
+            font-size: 0.95rem;
+        }
+
+        /* --- Contact Section --- */
+        .contact-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contact-content p {
+            font-size: 1.2rem;
+            color: var(--secondary-text-color);
+            margin-bottom: 2.5rem;
+        }
+        .contact-social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--secondary-text-color);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            width: 60px;
+            height: 60px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .contact-social-links a:hover {
+            color: var(--primary-text-color);
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+        
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--secondary-text-color);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .hero-image-container { width: 180px; height: 180px; }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 1rem; }
+            nav ul { margin-top: 1rem; }
+            nav ul li { margin: 0 1rem; }
+            section { padding: 6rem 5%; }
+            .hero-title { font-size: 2.8rem; }
+            .hero-image-container { width: 150px; height: 150px; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="loading">
+
+    <div id="preloader">
+        <div class="loader-text" data-text="Loading...">Loading...</div>
+    </div>
+
+    <header>
+        <a href="#hero" class="logo">Anmol Patwal</a>
+        <nav>
+            <ul>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-image-container reveal">
+                <img src="photo.jpg" alt="Anmol Patwal">
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title reveal" style="transition-delay: 0.2s;">Anmol Patwal</h1>
+                <p class="hero-subtitle"></p>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="reveal">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <p>
+                        I bring stories to life by transforming footage into <strong>cinematic and compelling visual narratives.</strong> With a passion for motion and an eye for detail, I use my technical skills to create fluid, impactful, and memorable content.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="skills">
+            <div class="reveal">
+                <h2 class="section-title">My Toolkit</h2>
+                <div class="skills-grid">
+                    <div class="skill-card reveal" style="transition-delay: 0.1s;">
+                        <h3>Davinci Resolve</h3>
+                        <p>Expert in color grading, finishing, and creating seamless edits to produce a professional, cinematic look.</p>
+                    </div>
+                    <div class="skill-card reveal" style="transition-delay: 0.2s;">
+                        <h3>Adobe After Effects</h3>
+                        <p>Crafting intricate motion graphics, visual effects, and dynamic animations that capture attention.</p>
+                    </div>
+                    <div class="skill-card reveal" style="transition-delay: 0.3s;">
+                        <h3>Adobe Premiere Pro</h3>
+                        <p>Assembling narratives with precision editing, sound design, and a fluid workflow for projects of any scale.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="reveal">
+                <div class="contact-content">
+                    <h2 class="section-title">Let's Create Together</h2>
+                    <p>I'm always looking for new creative challenges and collaboration opportunities. Let's connect.</p>
+                    <div class="contact-social-links">
+                        <a href="https://www.linkedin.com/in/anmol-patwal-39aa33289" target="_blank" title="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/anmolpatwalll" target="_blank" title="Instagram" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Anmol Patwal</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Scroll Reveal Animation ---
+            const reveal = () => {
+                const reveals = document.querySelectorAll('.reveal');
+                for (let i = 0; i < reveals.length; i++) {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = reveals[i].getBoundingClientRect().top;
+                    const elementVisible = 50;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add('active');
+                    }
+                }
+            };
+            window.addEventListener('scroll', reveal);
+
+            // --- Typewriter Animation for Subtitle ---
+            const subtitleEl = document.querySelector('.hero-subtitle');
+            const text = "Video Editor & Motion Graphics Artist";
+            let charIndex = 0;
+
+            function typewriter() {
+                if (charIndex < text.length) {
+                    subtitleEl.textContent += text.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typewriter, 100); // Adjust typing speed here
+                }
+            }
+            
+            // --- Preloader ---
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                document.body.classList.remove('loading');
+                preloader.classList.add('loaded');
+                
+                // Start animations after page loads
+                setTimeout(() => {
+                    typewriter();
+                    reveal(); // Initial check for reveals after everything is loaded
+                }, 200); // A small delay to ensure smooth transition
+            });
+        });
+    </script>
+
+</body>
+</html>
